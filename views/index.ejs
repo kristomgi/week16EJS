@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV - <%= data.firstName %> <%= data.lastName %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <h1 id="full-name"><%= data.firstName %> <%= data.lastName %></h1>
+      <p id="title"><%= data.title %></p>
+    </div>
+
+    <nav>
+      <a href="#intro">Avaleht</a>
+      <a href="#education">Haridus</a>
+      <a href="#experience">Kogemus</a>
+      <a href="#skills">Oskused</a>
+      <a href="#contact">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section intro" id="intro">
+      <div class="hero-card">
+        <div class="carousel">
+          <img id="carousel-image" src="/images/cv_portree.jpg" alt="portreepilt">
+          <button id="prev-btn">&lt;</button>
+          <button id="next-btn">&gt;</button>
+        </div>
+        <div class="hero-text">
+          <h2>LÜHITUTVUSTUS</h2>
+          <p id="summary"><%= data.summary %></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <h2>KONTAKTANDMED</h2>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <span class="checkbox"></span>
+          <span class="contact-label">Email:</span>
+          <span class="contact-value"><%= data.email %></span>
+        </div>
+        <div class="contact-item">
+          <span class="checkbox"></span>
+          <span class="contact-label">Vanus:</span>
+          <span class="contact-value"><%= data.age %></span>
+        </div>
+        <div class="contact-item">
+          <span class="checkbox"></span>
+          <span class="contact-label">Telefon:</span>
+          <span class="contact-value"><%= data.phone %></span>
+        </div>
+        <div class="contact-item">
+          <span class="checkbox"></span>
+          <span class="contact-label">Asukoht:</span>
+          <span class="contact-value"><%= data.location %></span>
+        </div>
+        <div class="contact-item">
+          <span class="checkbox"></span>
+          <span class="contact-label">LinkedIn:</span>
+          <span class="contact-value"><%= data.linkedin %></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section education" id="education">
+      <h2>HARIDUS</h2>
+      <div id="education-list">
+        <% data.education.forEach(edu => { %>
+          <div class="info-row">
+            <div class="info-mini"><%= edu.startYear %> - <%= edu.endYear %></div>
+            <div class="info-main">
+              <strong><%= edu.institution %></strong><br>
+              <%= edu.degree %>
+              <% if (edu.description) { %>
+                <br><small><%= edu.description %></small>
+              <% } %>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </section>
+
+    <section class="section experience" id="experience">
+      <h2>TÖÖKOGEMUS</h2>
+      <div id="experience-list">
+        <% data.experience.forEach(exp => { %>
+          <div class="info-row">
+            <div class="info-mini"><%= exp.startDate %> - <%= exp.endDate %></div>
+            <div class="info-main">
+              <strong><%= exp.position %></strong><br>
+              <%= exp.company %>
+              <% if (exp.description) { %>
+                <br><small><%= exp.description %></small>
+              <% } %>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </section>
+
+    <section class="section skills-section" id="skills">
+      <h2>OSKUSED</h2>
+      <div class="skill-list">
+        <% data.skills.forEach(skill => { %>
+          <div class="skill-card"><%= skill %></div>
+        <% }); %>
+      </div>
+    </section>
+
+    <section class="section extras">
+      <h2>KEELED</h2>
+      <div class="skill-list">
+        <% data.languages.forEach(lang => { %>
+          <div class="skill-card"><%= lang %></div>
+        <% }); %>
+      </div>
+    </section>
+  </main>
+
+  <script src="/carousel.js"></script>
+</body>
+</html>
